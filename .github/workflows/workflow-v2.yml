@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     container: joomlaprojects/docker-images:php8.1
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
         id: cache-php
         with:
           path: vendor
@@ -29,8 +29,8 @@ jobs:
     container: joomlaprojects/docker-images:php8.1
     needs: [composer]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache/restore@v4
+      - uses: actions/checkout@v6
+      - uses: actions/cache/restore@v5
         with:
           path: vendor
           key: ${{ runner.os }}-composer-${{ hashFiles('composer.json') }}
@@ -46,8 +46,8 @@ jobs:
     needs: [code-style-php]
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache/restore@v4
+      - uses: actions/checkout@v6
+      - uses: actions/cache/restore@v5
         with:
           path: vendor
           key: ${{ runner.os }}-composer-${{ hashFiles('composer.json') }}
@@ -61,8 +61,8 @@ jobs:
     container: joomlaprojects/docker-images:php8.1
     needs: [code-style-php]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache/restore@v4
+      - uses: actions/checkout@v6
+      - uses: actions/cache/restore@v5
         with:
           path: vendor
           key: ${{ runner.os }}-composer-${{ hashFiles('composer.json') }}
@@ -76,8 +76,8 @@ jobs:
     container: joomlaprojects/docker-images:php8.1
     needs: [code-style-php]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache/restore@v4
+      - uses: actions/checkout@v6
+      - uses: actions/cache/restore@v5
         with:
           path: vendor
           key: ${{ runner.os }}-composer-${{ hashFiles('composer.json') }}
@@ -91,7 +91,7 @@ jobs:
     container: joomlaprojects/docker-images:php7.2
     needs: [code-style-php]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Run Unit tests
         run: |
           composer install --prefer-stable --prefer-lowest
@@ -106,7 +106,7 @@ jobs:
       matrix:
         php_version: ['7.2', '7.3', '7.4', '8.0', '8.1', '8.2']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Run Unit tests
         run: |
           composer install
