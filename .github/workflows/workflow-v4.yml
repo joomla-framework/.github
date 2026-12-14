@@ -3,6 +3,13 @@ name: Workflow for Joomla Framework v4
 on:
     workflow_call:
 
+env:
+    # Composer cannot detect the version of the checked out package on a pull request (detached HEAD) and does not
+    # read "4.x-dev" as a 4.x version on the branch itself. Packages whose dev dependencies require the package
+    # itself (e.g. joomla/event <- joomla/console) then fail to install. Take the version from the version branch;
+    # for any other branch the value is empty and Composer detects the version as before.
+    COMPOSER_ROOT_VERSION: ${{ endsWith(github.base_ref || github.ref_name, '.x-dev') && (github.base_ref || github.ref_name) || '' }}
+
 jobs:
     composer:
         name: Install PHP dependencies
